@@ -1,488 +1,107 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>エリーの占い部屋</title>
-
+<meta name="theme-color" content="#10172b">
+<title>エリーの占い部屋｜星空のタロット</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-body {
-  margin: 0;
-  padding: 28px 16px 50px;
-  background: radial-gradient(ellipse at top, #263454, #090e1d 75%);
-  color: #f8edcf;
-  text-align: center;
-  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-}
-
-h1 {
-  color: #e8c979;
-  font-size: 27px;
-  letter-spacing: 3px;
-  margin-bottom: 10px;
-}
-
-.sub {
-  color: #d9cba8;
-  font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 25px;
-}
-
-button {
-  border: 1px solid #d9b968;
-  background: linear-gradient(135deg, #b18a42, #6e4d25);
-  color: #fff8df;
-  border-radius: 30px;
-  padding: 14px 25px;
-  font-size: 15px;
-  margin: 10px 5px;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-button:active {
-  transform: scale(.97);
-}
-
-.draw-button {
-  font-size: 17px;
-  padding: 16px 34px;
-  box-shadow: 0 0 20px #d6b45b33;
-}
-
-.card {
-  width: min(78vw, 300px);
-  margin: 25px auto 15px;
-  border: 2px solid #d7b765;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 0 28px #d6b45b55;
-  background: #10182a;
-  min-height: 180px;
-  position: relative;
-}
-
-.card img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.card img.reveal {
-  animation: cardReveal 1s cubic-bezier(.2,.8,.2,1) both;
-}
-
-@keyframes cardReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(35px) scale(.88);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-5px) scale(1.02);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* 最初に表示するカードの裏面 */
-.card-back {
-  min-height: 390px;
-  padding: 14px;
-  background:
-    radial-gradient(ellipse at center, #344363, #111a30 75%);
-}
-
-.back-frame {
-  min-height: 360px;
-  border: 1px solid #d7b765;
-  border-radius: 9px;
-  outline: 1px solid #8c713c;
-  outline-offset: -7px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  color: #e9cc7d;
-  position: relative;
-}
-
-.back-stars {
-  font-size: 21px;
-  letter-spacing: 12px;
-  line-height: 2.5;
-}
-
-.back-moon {
-  font-size: 92px;
-  line-height: 1.5;
-  text-shadow: 0 0 25px #f4d78b88;
-}
-
-.back-title {
-  font-size: 14px;
-  letter-spacing: 4px;
-  margin-top: 12px;
-}
-
-#cardName {
-  color: #e9cc7d;
-  font-size: 21px;
-  margin-top: 18px;
-}
-
-.message {
-  max-width: 440px;
-  margin: 18px auto;
-  padding: 18px;
-  border: 1px solid #a98b50;
-  border-radius: 12px;
-  background: #172139;
-  line-height: 2;
-}
-
-.tabs {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.tabs button {
-  padding: 10px 16px;
-  font-size: 14px;
-}
-
-.small {
-  font-size: 12px;
-  color: #c7b98f;
-  margin-top: 28px;
-}
+:root{--navy:#10172b;--navy2:#19243d;--gold:#d7b873;--cream:#f7efd9;--muted:#c9c0a9;--line:rgba(215,184,115,.35)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:radial-gradient(ellipse at 50% 0%,#293553 0%,#151f37 42%,#0b1020 100%);text-align:center;overflow-x:hidden}
+body:before{content:"✦　　·　✧　　　　✦　　　·　　✧";position:fixed;inset:18px 0 auto;color:rgba(231,208,153,.35);font-size:18px;letter-spacing:10px;pointer-events:none}
+main{width:min(100% - 30px,620px);margin:0 auto;padding:52px 0 38px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.28em;margin:0 0 12px}.moon{font-size:30px;color:var(--gold);margin-bottom:8px}h1{font-family:"Yu Mincho",serif;font-weight:500;letter-spacing:.12em;font-size:clamp(25px,7vw,36px);margin:0;color:#f8edcf}.subtitle{font-family:"Yu Mincho",serif;color:var(--muted);font-size:13px;letter-spacing:.12em;margin:12px 0 28px}.rule{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 25px}
+.intro{font-family:"Yu Mincho",serif;font-size:14px;line-height:1.9;color:#e7dcc1;margin:0 auto 22px;max-width:390px}.card-wrap{width:min(72vw,270px);margin:0 auto 22px;perspective:1000px}.card{position:relative;width:100%;aspect-ratio:2/3;border:1px solid var(--gold);border-radius:13px;background:linear-gradient(145deg,#283653,#111a30);box-shadow:0 15px 38px #050914aa,0 0 0 5px rgba(215,184,115,.07);overflow:hidden;display:grid;place-items:center}.card img{display:block;width:100%;height:100%;object-fit:cover}.card.back:before{content:"✧";position:absolute;inset:12px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:76px;color:var(--gold);background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(215,184,115,.045) 9px 10px)}.card.back:after{content:"ELLY'S TAROT";position:absolute;bottom:25px;color:var(--gold);font-size:10px;letter-spacing:.25em}.card.reveal{animation:rise .65s ease both}@keyframes rise{0%{opacity:0;transform:translateY(18px) rotateY(18deg) scale(.96)}100%{opacity:1;transform:translateY(0) rotateY(0) scale(1)}}
+button{font:inherit;cursor:pointer}.draw{border:1px solid var(--gold);border-radius:999px;padding:14px 34px;background:linear-gradient(135deg,#e2c989,#b58c49);color:#182039;font-weight:700;letter-spacing:.12em;box-shadow:0 5px 18px #05091466;min-width:210px}.draw:active{transform:translateY(1px)}.hint{font-size:11px;color:#bdb39c;margin:12px 0 25px}.result{display:none;margin:22px auto 0;padding:20px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(11,17,32,.55);text-align:left}.result.show{display:block;animation:rise .5s ease}.card-name{text-align:center;color:var(--gold);font-family:"Yu Mincho",serif;font-size:20px;margin:0 0 17px}.tabs{display:flex;gap:7px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:12px}.tab.active{background:var(--gold);color:#182039;border-color:var(--gold);font-weight:700}.message{font-family:"Yu Mincho",serif;font-size:14px;line-height:2;color:#f1e7d1;white-space:pre-wrap;min-height:84px}.luck{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;color:var(--muted);font-size:12px;line-height:1.9}.luck strong{color:var(--gold);font-weight:600}.footer{margin-top:34px;color:#8e8a83;font-size:10px;letter-spacing:.12em}.error{font-size:11px;color:#f0b9a9;margin-top:8px;display:none}
 </style>
 </head>
-
-<body>
-
-<h1>✦ エリーの占い部屋 ✦</h1>
-
-<p class="sub">
-星たちが、今日のあなたに届けるメッセージ<br>
-心が少し軽くなるタロット占い
-</p>
-
-<button class="draw-button" type="button" onclick="drawCard()">
-✧ カードを引く ✧
-</button>
-
-<div class="card">
-  <div id="placeholder" class="card-back">
-    <div class="back-frame">
-      <div class="back-stars">✦ · ✧ · ✦</div>
-      <div class="back-moon">☾</div>
-      <div class="back-title">TAROT OF THE STARS</div>
-      <div class="back-stars">✧ · ✦ · ✧</div>
-    </div>
-  </div>
-
-  <img id="cardImage" src="" alt="タロットカード" hidden>
-</div>
-
-<h2 id="cardName"></h2>
-
-<div id="result" class="message" hidden>
-  <div id="messageText"></div>
-</div>
-
-<div class="tabs" id="messageTabs" hidden>
-  <button type="button" onclick="showMessage('love')">♡ 恋愛</button>
-  <button type="button" onclick="showMessage('work')">✧ 仕事</button>
-  <button type="button" onclick="showMessage('money')">☆ 金運</button>
-</div>
-
-<div id="lucky" class="message" hidden></div>
-
-<button type="button" onclick="drawCard()">
-もう一度カードを引く
-</button>
-
-<p class="small">
-✦ エリーの占い部屋 ✦<br>
-あなたの毎日に、小さな幸せと光を
-</p>
-
+<body><main>
+<div class="moon">☾</div><p class="eyebrow">A LITTLE MESSAGE FROM THE UNIVERSE</p><h1>エリーの占い部屋</h1><p class="subtitle">星空のタロットおみくじ</p><div class="rule"></div>
+<p class="intro">今のあなたに必要なメッセージを、<br>星空のカードがそっと届けます。<br>心が少し軽くなる、やさしいタロット占い。</p>
+<div class="card-wrap"><div id="card" class="card back" aria-label="タロットカード"><span></span></div></div>
+<button id="draw" class="draw" type="button">✧　カードを引く　✧</button><p class="hint">深呼吸して、心の中で願いごとを思い浮かべてね</p>
+<div id="result" class="result" aria-live="polite"><h2 id="cardName" class="card-name"></h2><div class="tabs"><button class="tab active" data-kind="overall">全体運</button><button class="tab" data-kind="love">恋愛</button><button class="tab" data-kind="work">仕事</button><button class="tab" data-kind="money">金運</button></div><div id="message" class="message"></div><div class="luck"><div>今日のラッキーアクション：<strong id="action"></strong></div><div>ラッキーカラー：<strong id="color"></strong></div></div></div>
+<p id="error" class="error">カード画像を読み込めませんでした。画像ファイルの場所を確認してね。</p>
+<p class="footer">✦ MAY THE STARS GUIDE YOU ✦</p>
+</main>
 <script>
-const cards = [
-{
-name:"0 愚者",
-general:"新しい一歩を踏み出すとき。失敗を恐れず、心の声を信じて進んでみて。",
-love:"素直な気持ちが恋を動かす予感。新しい出会いにも心を開いて。",
-work:"新しい挑戦にチャンスあり。まずは行動してみよう。",
-money:"新しい楽しみへの出費は計画的に。未来につながる使い方を意識して。",
-action:"気になっていたことをひとつ始める",
-color:"クリーム色"
-},
-{
-name:"I 魔術師",
-general:"あなたの中には、もう必要な力がそろっているよ。自信を持って始めよう。",
-love:"自分から話しかけることで関係が進展しそう。",
-work:"アイデアを形にするチャンス。積極的に提案してみて。",
-money:"お金の流れを整える良いタイミング。小さな工夫が実を結びそう。",
-action:"やりたかったことをひとつ実行する",
-color:"ゴールド"
-},
-{
-name:"II 女教皇",
-general:"焦らず静かに考えて。あなたの直感が大切な答えを教えてくれるよ。",
-love:"相手をよく観察して。ゆっくり育てる恋が幸運の鍵。",
-work:"冷静な判断が成功につながる日。丁寧さを大切に。",
-money:"衝動買いは少し待って。情報を集めてから決めよう。",
-action:"ひとりで静かな時間を過ごす",
-color:"シルバー"
-},
-{
-name:"III 女帝",
-general:"愛情と豊かさに恵まれるとき。自分にも周りにも優しさを届けて。",
-love:"愛される喜びを受け取って。優しい言葉が恋を育てるよ。",
-work:"周囲との協力が実りそう。あなたの魅力が伝わる日。",
-money:"心を満たす豊かな時間に恵まれそう。心地よい使い方を。",
-action:"好きなものを味わって楽しむ",
-color:"ローズピンク"
-},
-{
-name:"IV 皇帝",
-general:"自分の軸をしっかり持って。落ち着いた行動が未来を安定させるよ。",
-love:"誠実な態度が信頼につながるとき。安心できる関係を大切に。",
-work:"計画を立てて進めると成果につながりそう。",
-money:"家計や予定を見直すと安心感が生まれるよ。",
-action:"今日の予定を整理する",
-color:"ボルドー"
-},
-{
-name:"V 教皇",
-general:"人とのつながりにヒントがありそう。信頼できる人の言葉に耳を傾けて。",
-love:"誠実さが恋を深める鍵。安心できる関係を育てて。",
-work:"経験者のアドバイスが役立ちそう。素直に学んでみて。",
-money:"堅実な選択が吉。基本を大切にしよう。",
-action:"誰かに感謝を伝える",
-color:"アイボリー"
-},
-{
-name:"VI 恋人",
-general:"心がときめく選択を大切に。あなたらしい答えを選んでね。",
-love:"恋愛運が華やぐ予感。素直な気持ちを伝えてみて。",
-work:"人との協力や良いパートナーシップに恵まれそう。",
-money:"本当に好きなものを見極めて。納得できる選択を。",
-action:"大切な人に連絡する",
-color:"ピンク"
-},
-{
-name:"VII 戦車",
-general:"前進する力が高まっているよ。迷っていたことに挑戦してみよう。",
-love:"積極的な行動が恋を進めるきっかけに。",
-work:"目標に向かって一直線。集中力を発揮できそう。",
-money:"目標を決めて貯蓄や管理を始めるとよさそう。",
-action:"先延ばしにしていたことを片付ける",
-color:"ネイビー"
-},
-{
-name:"VIII 力",
-general:"本当の強さは優しさの中にあるよ。自分を信じて穏やかに進もう。",
-love:"思いやりが相手の心に届きそう。焦らず関係を育てて。",
-work:"粘り強さが実を結ぶ日。落ち着いて取り組もう。",
-money:"無理のない管理を続けることが大切。",
-action:"自分をたくさん褒める",
-color:"オレンジ"
-},
-{
-name:"IX 隠者",
-general:"立ち止まることも大切な時間。自分の心と向き合ってみて。",
-love:"自分の本音を整理すると、恋の答えが見えてきそう。",
-work:"ひとりで集中する作業がはかどりそう。",
-money:"お金の使い方を振り返る良い機会。",
-action:"スマホを置いてゆっくり過ごす",
-color:"グレー"
-},
-{
-name:"X 運命の輪",
-general:"流れが変わるタイミング。思いがけないチャンスを楽しんで。",
-love:"偶然の出会いや嬉しい展開に期待。心を開いて。",
-work:"新しい流れがやってきそう。変化を味方につけて。",
-money:"嬉しいきっかけがありそう。チャンスを見逃さないで。",
-action:"いつもと違う道を歩いてみる",
-color:"イエロー"
-},
-{
-name:"XI 正義",
-general:"バランスを取り戻すとき。自分にも相手にも誠実でいてね。",
-love:"素直な話し合いが関係を整えてくれそう。",
-work:"公平で冷静な判断が評価につながりそう。",
-money:"収支のバランスを見直すと安心できるよ。",
-action:"身の回りを整える",
-color:"ブルー"
-},
-{
-name:"XII 吊るされた男",
-general:"今は無理に進まなくても大丈夫。違う角度から見れば答えが見つかるよ。",
-love:"相手の立場を考えることで理解が深まりそう。",
-work:"焦らず準備する時間。今の努力は無駄にならないよ。",
-money:"大きな決断は急がず、じっくり考えて。",
-action:"深呼吸して視点を変えてみる",
-color:"ミントグリーン"
-},
-{
-name:"XIII 死神",
-general:"終わりは新しい始まり。手放すことで新しい幸せが入ってくるよ。",
-love:"過去の気持ちを整理して、新しい愛に心を開いて。",
-work:"やり方を変えることで道が開けそう。",
-money:"不要な出費や習慣を見直すチャンス。",
-action:"使っていないものをひとつ手放す",
-color:"パープル"
-},
-{
-name:"XIV 節制",
-general:"ちょうどよいバランスが幸運を運んでくるよ。自然体で過ごしてね。",
-love:"穏やかなやり取りが愛を深めてくれそう。",
-work:"周囲との調和を大切にすると順調に進みそう。",
-money:"無理のないペースで管理するのが吉。",
-action:"温かい飲み物でひと休み",
-color:"アクアブルー"
-},
-{
-name:"XV 悪魔",
-general:"自分を縛っているものに気づくとき。思い込みから自由になろう。",
-love:"相手に合わせすぎず、自分の心も大切にしてね。",
-work:"抱え込みすぎに注意。無理なことは整理しよう。",
-money:"誘惑に流されず、本当に必要か考えてみて。",
-action:"小さな我慢をひとつ手放す",
-color:"ワインレッド"
-},
-{
-name:"XVI 塔",
-general:"思いがけない変化も、新しい自分に出会うきっかけ。大丈夫、立て直せるよ。",
-love:"本音を見つめることで関係が新しい形に進みそう。",
-work:"予定変更にも柔軟に。大切なことを見直す機会。",
-money:"予定外の出費に備えて、確認を丁寧に。",
-action:"気になっていた場所を片付ける",
-color:"レッド"
-},
-{
-name:"XVII 星",
-general:"希望の光が見えてくるよ。あなたの願いを大切に育ててね。",
-love:"優しい希望が恋を照らしそう。自分らしさを忘れずに。",
-work:"夢に向かう一歩を踏み出すとき。可能性を信じて。",
-money:"未来の楽しみのために、小さな目標を立てよう。",
-action:"願いごとを紙に書く",
-color:"スカイブルー"
-},
-{
-name:"XVIII 月",
-general:"不安な気持ちは無理に消さなくていいよ。今はゆっくり心を休めて。",
-love:"相手の気持ちを決めつけず、落ち着いて向き合って。",
-work:"曖昧なことは確認を。焦らず進めよう。",
-money:"よく分からない話には慎重に。確認を忘れずに。",
-action:"夜空を見上げて深呼吸する",
-color:"ラベンダー"
-},
-{
-name:"XIX 太陽",
-general:"明るいエネルギーに満ちた日。笑顔で過ごすほど幸運が広がりそう。",
-love:"嬉しい進展の予感。笑顔と素直さが恋の味方に。",
-work:"努力が認められそう。自信を持って取り組んで。",
-money:"楽しい予定を立てると気持ちも前向きに。",
-action:"思いきり笑う",
-color:"サンイエロー"
-},
-{
-name:"XX 審判",
-general:"もう一度チャンスが巡ってくるかも。心の声に気づいて動き出そう。",
-love:"懐かしい縁や関係の変化に注目してみて。",
-work:"過去の経験が新しいチャンスにつながりそう。",
-money:"以前の計画を見直すと良いヒントが見つかるよ。",
-action:"もう一度挑戦したいことを思い出す",
-color:"ゴールド"
-},
-{
-name:"XXI 世界",
-general:"ひとつの完成と新しい始まり。ここまで頑張った自分を認めてあげて。",
-love:"心が満たされる関係へ。幸せを素直に受け取って。",
-work:"積み重ねてきた努力が実を結びそう。",
-money:"これまでの工夫を振り返って、次の目標を立てよう。",
-action:"自分にご褒美をあげる",
-color:"ターコイズ"
-}
+const cards=[
+['愚者','新しい一歩を踏み出すとき。完璧じゃなくて大丈夫。好奇心を信じて、軽やかに進んでみて。','素直な気持ちを小さく伝えてみて。新しい出会いにも心を開いて。','まずやってみる姿勢がチャンスを呼びそう。経験が未来の力になるよ。','勢いで決めず、必要なものを見極めて。小さな楽しみに使うのは吉。','気になっていた道を少し調べる','スカイブルー'],
+['魔術師','あなたの中には、始めるための力がそろっています。思いを言葉と行動にしてみて。','自分らしい魅力が伝わる日。飾らない言葉で気持ちを届けて。','アイデアを形にする好機。準備してきたことを一つ実行しよう。','計画的な管理が実りにつながるよ。予算や目標を書き出して。','机の上を整える','ゴールド'],
+['女教皇','答えを急がず、静かな心で感じてみて。あなたの直感は大切なヒントを知っています。','相手の言葉の奥にある気持ちを想像して。焦らず距離を育てて。','情報収集と準備に向く日。落ち着いた判断が信頼につながるよ。','買う前に一晩考えてみて。冷静さが安心を守ってくれるよ。','静かな時間を5分つくる','シルバー'],
+['女帝','自分をいたわり、豊かさを受け取って。優しさを注ぐほど、幸せが育っていきます。','愛情を受け取ることも大切に。心地よい時間を一緒に過ごして。','周りへの気配りが実を結びそう。無理せず自分のペースも守って。','暮らしを心地よくする使い方が吉。満足感を大切に選んで。','好きな香りを楽しむ','ローズピンク'],
+['皇帝','土台を整え、決めたことを一つずつ進めよう。あなたの誠実さが未来を安定させます。','安心できる関係には、思いやりと約束を守る姿勢が大切。','優先順位を決めて行動すると前進。責任ある判断が評価されそう。','収支を確認して、堅実な計画を立てよう。長い目で考えると吉。','今日の予定を3つ書く','ネイビー'],
+['教皇','信頼できる人の助言に耳を傾けて。基本を大切にすることが、迷いを晴らす鍵です。','誠実なやりとりが絆を深めるよ。相手を尊重する気持ちを忘れずに。','経験者に相談すると道が開けそう。基本に立ち返ることも大切。','堅実さを意識して。必要な支出とそうでないものを分けてみて。','誰かに感謝を伝える','アイボリー'],
+['恋人','心がときめく選択を大切に。自分の本音に正直になることで、調和が生まれます。','会話を楽しんで。お互いの気持ちを確かめる素直さが幸運の鍵。','人との協力が成果につながりそう。相性のよい仲間を大切に。','心が豊かになる使い方を意識して。大切な人との時間も吉。','好きな音楽を聴く','ピンク'],
+['戦車','迷いを振り切って前進するとき。目標を定めれば、あなたの力強さが道を切り開きます。','自分から一歩近づいてみて。まっすぐな行動が流れを変えそう。','集中して取り組めば大きく進展。勢いと丁寧さの両方を大切に。','目標を決めて計画的に。衝動買いだけは少し控えてね。','先延ばしにしていたことを一つ片づける','レッド'],
+['力','優しさは弱さではなく、しなやかな強さ。焦らず自分と相手を信じて進もう。','相手を変えようとせず、理解しようとする姿勢が愛を育てるよ。','粘り強さが実を結ぶとき。穏やかな対応が周囲の信頼を集めそう。','我慢ではなく、自分を大切にする選択を。落ち着いた管理が吉。','自分を褒める','コーラル'],
+['隠者','少し立ち止まり、自分の心と向き合って。静かな時間の中に大切な答えが見つかります。','一人の時間も大切に。自分の望む関係をゆっくり見つめてみて。','一人で深く考える作業に向く日。知識を磨くことが未来につながるよ。','見直しや整理にぴったり。今あるものを把握してから判断しよう。','スマホを置いてゆっくりお茶を飲む','パープル'],
+['運命の輪','流れが変わるサイン。思いがけない出来事も、幸運のきっかけとして受け取ってみて。','偶然の会話や再会に注目。自然な流れを楽しんでみてね。','変化を柔軟に受け入れて。チャンスが来たら小さくてもつかもう。','タイミングを見極めて。大きな決断は情報を確認してから。','いつもと違う道を歩く','ターコイズ'],
+['正義','バランスを整えるとき。事実を見つめ、公平で誠実な選択を心がけて。','気持ちを落ち着いて伝え合おう。対等であることが関係を整えるよ。','条件や約束を丁寧に確認して。誠実な対応が信頼につながります。','契約や明細の確認に吉。数字を見直してバランスを整えよう。','財布や書類を整理する','ブルー'],
+['吊るされた男','今は無理に動かず、視点を変えてみて。待つ時間にも意味があり、新しい気づきが訪れます。','相手の立場から考えると、見えなかった優しさに気づけるかも。','急がず準備を続けて。別の方法を試すことで突破口が見えそう。','大きな買い物は保留にして、必要性を見直すと安心。','いつもと逆の順番で行動してみる','ミント'],
+['死神','終わりは新しい始まり。手放すことで、次の幸せが入る余白が生まれます。','過去にとらわれず、今の気持ちを大切に。関係を見つめ直す好機。','古いやり方を見直すとき。変化を恐れず、新しい方法を取り入れて。','不要な支出や習慣を整理して。手放すことが豊かさにつながるよ。','使っていないものを一つ手放す','ホワイト'],
+['節制','ちょうどよいバランスを見つけて。焦らず整えることで、物事は自然に調和していきます。','歩幅を合わせることが大切。穏やかなやりとりを重ねていこう。','周囲との連携が鍵。無理のないペース配分で進めると順調。','日々の小さな管理が安心に。予算を整えて無理なく過ごそう。','水をゆっくり一杯飲む','ラベンダー'],
+['悪魔','心を縛る思い込みに気づくとき。本当に望むものを選ぶ自由は、いつでもあなたにあります。','不安や執着を愛と取り違えないで。自分の心地よさも大切にして。','抱え込みすぎに注意。優先順位をつけて、断る勇気も持ってね。','誘惑買いに気をつけて。本当に必要か一度立ち止まって考えよう。','通知を少しだけオフにする','ボルドー'],
+['塔','突然の変化は、より確かな土台を作るためのきっかけ。壊れた先に新しい景色が待っています。','思い込みを手放すと関係が楽になるかも。落ち着いて本音を見つめて。','予定変更にも柔軟に。問題点を見直せば、よりよい形に整えられるよ。','予想外の出費に備えて、今日は慎重に。大切なものを守る確認を。','身の回りの安全や予定を確認する','アンバー'],
+['星','希望の光は消えていません。小さな願いを大切に育てれば、未来は少しずつ輝きます。','素直な優しさが届く日。未来を信じて、自然体で過ごしてね。','理想に向けた一歩を。小さな積み重ねが大きな希望につながるよ。','将来のための情報集めに吉。無理のない目標を立ててみて。','叶えたいことを一つ書く','ライトブルー'],
+['月','先が見えなくても大丈夫。今は心を落ち着けて、確かなことを一つずつ確かめていこう。','不安だけで結論を出さないで。安心できる会話を大切にしてね。','曖昧な点は確認を。想像だけで決めず、事実を集めて進もう。','うまい話には慎重に。内容をよく確かめてから判断してね。','早めに休んで心を整える','ミッドナイトブルー'],
+['太陽','明るいエネルギーに満ちた日。あなたらしさを隠さず、喜びをのびのび楽しんで。','笑顔が魅力を輝かせるよ。一緒に楽しい時間を過ごしてみて。','努力が認められそう。自信を持って成果を伝えてみよう。','前向きな計画に追い風。楽しみと貯蓄のバランスを意識して。','窓を開けて日差しを浴びる','サンイエロー'],
+['審判','再スタートの合図。過去の経験を力に変えて、心が呼ぶ新しい一歩を選んで。','止まっていた気持ちに答えが出るかも。自分の本心を大切にして。','再挑戦に良いタイミング。以前の経験を活かして一歩踏み出そう。','過去の支出を振り返ると、これからの改善点が見つかりそう。','久しぶりの人に連絡する','パール'],
+['世界','一つのサイクルが実りを迎えます。ここまで歩いてきた自分を認め、次の景色へ。','心が通じ合う喜びを感じられそう。今ある幸せを味わってね。','一区切りがつきそう。成果を受け取り、次の目標を描いてみよう。','目標の達成度を確認して。頑張った自分に小さなご褒美もいいね。','今日できたことを振り返る','エメラルド']
 ];
+let current=null,kind='overall';
+const cardEl=document.getElementById('card');
+const result=document.getElementById('result');
+const error=document.getElementById('error');
 
-let currentCard = null;
-
-function drawCard() {
-  const index = Math.floor(Math.random() * cards.length);
-  currentCard = cards[index];
-
-  const image = document.getElementById("cardImage");
-  const placeholder = document.getElementById("placeholder");
-
-  image.hidden = true;
-  image.classList.remove("reveal");
-
-  image.onload = function() {
-    placeholder.hidden = true;
-    image.hidden = false;
-
-    // アニメーションを毎回最初から再生する
-    void image.offsetWidth;
-    image.classList.add("reveal");
-  };
-
-  image.onerror = function() {
-    image.hidden = true;
-    placeholder.hidden = false;
-    placeholder.textContent =
-      "カード画像を読み込めませんでした。画像ファイル名を確認してね。";
-  };
-
-  image.src = String(index).padStart(2, "0") + ".webp";
-
-  document.getElementById("cardName").textContent =
-    currentCard.name;
-
-  document.getElementById("result").hidden = false;
-  document.getElementById("messageTabs").hidden = false;
-  document.getElementById("lucky").hidden = false;
-
-  showMessage("general");
-
-  document.getElementById("lucky").innerHTML =
-    "✦ 今日のラッキーアクション ✦<br>" +
-    currentCard.action +
-    "<br><br>✦ ラッキーカラー ✦<br>" +
-    currentCard.color;
+function showMessage(){
+  if(!current)return;
+  const idx={overall:1,love:2,work:3,money:4}[kind];
+  document.getElementById('message').textContent=current[idx];
+  document.getElementById('action').textContent=current[5];
+  document.getElementById('color').textContent=current[6];
 }
 
-function showMessage(type) {
-  if (!currentCard) return;
+function draw(){
+  let n=Math.floor(Math.random()*22);
+  if(current && cards[n]===current) n=(n+1)%22;
+  current=cards[n];
 
-  const messages = {
-    general: currentCard.general,
-    love: currentCard.love,
-    work: currentCard.work,
-    money: currentCard.money
+  document.getElementById('cardName').textContent=
+    String(n===0?0:n).padStart(2,'0')+' · '+current[0];
+
+  cardEl.className='card';
+  cardEl.innerHTML='';
+  const img=document.createElement('img');
+  img.alt=current[0]+'のタロットカード';
+  img.src='./'+String(n).padStart(2,'0')+'.webp';
+  img.onerror=()=>{
+    if(!img.dataset.fallback){
+      img.dataset.fallback='1';
+      img.src='./assets/'+String(n).padStart(2,'0')+'.webp';
+    }else{
+      error.style.display='block';
+    }
   };
+  img.onload=()=>{error.style.display='none';};
 
-  document.getElementById("messageText").textContent =
-    messages[type];
+  cardEl.appendChild(img);
+  void cardEl.offsetWidth;
+  cardEl.classList.add('reveal');
+
+  result.classList.add('show');
+  showMessage();
+
+  document.getElementById('draw').textContent='✧　もう一度カードを引く　✧';
 }
+
+document.getElementById('draw').addEventListener('click',draw);
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  kind=btn.dataset.kind;
+  showMessage();
+}));
 </script>
-
 </body>
 </html>
