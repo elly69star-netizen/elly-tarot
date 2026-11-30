@@ -11,6 +11,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   padding: 28px 16px 50px;
@@ -50,47 +54,93 @@ button:active {
   transform: scale(.97);
 }
 
+.draw-button {
+  font-size: 17px;
+  padding: 16px 34px;
+  box-shadow: 0 0 20px #d6b45b33;
+}
+
 .card {
   width: min(78vw, 300px);
-  margin: 22px auto 12px;
+  margin: 25px auto 15px;
   border: 2px solid #d7b765;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 0 28px #d6b45b55;
   background: #10182a;
   min-height: 180px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
 }
 
 .card img {
   width: 100%;
   height: auto;
   display: block;
-  animation: reveal .8s ease;
 }
 
-@keyframes reveal {
-  from {
+.card img.reveal {
+  animation: cardReveal 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes cardReveal {
+  0% {
     opacity: 0;
-    transform: translateY(15px) scale(.96);
+    transform: translateY(35px) scale(.88);
   }
-  to {
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-#placeholder {
-  padding: 65px 12px;
-  color: #d8c58d;
-  line-height: 2;
+/* 最初に表示するカードの裏面 */
+.card-back {
+  min-height: 390px;
+  padding: 14px;
+  background:
+    radial-gradient(ellipse at center, #344363, #111a30 75%);
 }
 
-h2 {
+.back-frame {
+  min-height: 360px;
+  border: 1px solid #d7b765;
+  border-radius: 9px;
+  outline: 1px solid #8c713c;
+  outline-offset: -7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #e9cc7d;
+  position: relative;
+}
+
+.back-stars {
+  font-size: 21px;
+  letter-spacing: 12px;
+  line-height: 2.5;
+}
+
+.back-moon {
+  font-size: 92px;
+  line-height: 1.5;
+  text-shadow: 0 0 25px #f4d78b88;
+}
+
+.back-title {
+  font-size: 14px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+#cardName {
   color: #e9cc7d;
   font-size: 21px;
+  margin-top: 18px;
 }
 
 .message {
@@ -131,15 +181,20 @@ h2 {
 心が少し軽くなるタロット占い
 </p>
 
-<button type="button" onclick="drawCard()">
+<button class="draw-button" type="button" onclick="drawCard()">
 ✧ カードを引く ✧
 </button>
 
 <div class="card">
-  <div id="placeholder">
-    ✦ あなたのカードを引いてね ✦<br>
-    星たちからのメッセージが待っているよ
+  <div id="placeholder" class="card-back">
+    <div class="back-frame">
+      <div class="back-stars">✦ · ✧ · ✦</div>
+      <div class="back-moon">☾</div>
+      <div class="back-title">TAROT OF THE STARS</div>
+      <div class="back-stars">✧ · ✦ · ✧</div>
+    </div>
   </div>
+
   <img id="cardImage" src="" alt="タロットカード" hidden>
 </div>
 
@@ -378,22 +433,29 @@ function drawCard() {
   const placeholder = document.getElementById("placeholder");
 
   image.hidden = true;
-  image.src = String(index).padStart(2, "0") + ".webp";
+  image.classList.remove("reveal");
 
   image.onload = function() {
-    image.hidden = false;
     placeholder.hidden = true;
+    image.hidden = false;
+
+    // アニメーションを毎回最初から再生する
+    void image.offsetWidth;
+    image.classList.add("reveal");
   };
 
   image.onerror = function() {
     image.hidden = true;
     placeholder.hidden = false;
-    placeholder.textContent = "カード画像を読み込めませんでした。画像ファイル名を確認してね。";
+    placeholder.textContent =
+      "カード画像を読み込めませんでした。画像ファイル名を確認してね。";
   };
 
   image.src = String(index).padStart(2, "0") + ".webp";
 
-  document.getElementById("cardName").textContent = currentCard.name;
+  document.getElementById("cardName").textContent =
+    currentCard.name;
+
   document.getElementById("result").hidden = false;
   document.getElementById("messageTabs").hidden = false;
   document.getElementById("lucky").hidden = false;
